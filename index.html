@@ -18,22 +18,22 @@
 
         /* خلفية داكنة جداً ومريحة للعين */
         body {
-            background-color: #070708;
+            background-color: #050507;
             color: #e2e8f0;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* إضافة توهج خلفي ناعم في الموقع للمظهر السيبراني */
+        /* إضافة توهج خلفي ناعم في الموقع للمظهر السيبراني الفخم */
         body::before {
             content: '';
             position: absolute;
             top: -10%;
             left: 50%;
             transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 150, 255, 0.08) 0%, rgba(0,0,0,0) 70%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 150, 255, 0.09) 0%, rgba(0,0,0,0) 70%);
             z-index: -1;
             pointer-events: none;
         }
@@ -44,43 +44,48 @@
             top: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(10, 10, 12, 0.7);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: rgba(8, 8, 10, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
             z-index: 1000;
-            padding: 15px 50px;
+            padding: 18px 60px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .brand img {
-            height: 42px;
-            width: 42px;
+            height: 44px;
+            width: 44px;
             object-fit: contain;
-            filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.5));
+            filter: drop-shadow(0 0 12px rgba(0, 150, 255, 0.6));
+            transition: transform 0.3s ease;
+        }
+        
+        .brand:hover img {
+            transform: rotate(8deg) scale(1.05);
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
             color: #00dcff;
             text-transform: uppercase;
             letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(0, 220, 255, 0.3);
+            text-shadow: 0 0 15px rgba(0, 220, 255, 0.4);
         }
 
         nav {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         nav a {
@@ -88,24 +93,27 @@
             text-decoration: none;
             font-size: 15px;
             font-weight: 600;
-            padding: 8px 18px;
-            border-radius: 6px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            border: 1px solid transparent;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         nav a:hover, nav a.active {
-            background-color: rgba(0, 150, 255, 0.15);
+            background-color: rgba(0, 150, 255, 0.12);
+            border-color: rgba(0, 150, 255, 0.2);
             color: #00dcff;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
-            box-shadow: inset 0 0 10px rgba(0, 150, 255, 0.2), 0 0 15px rgba(0, 150, 255, 0.1);
+            box-shadow: inset 0 0 12px rgba(0, 150, 255, 0.15), 0 0 20px rgba(0, 150, 255, 0.05);
         }
 
-        /* تمييز زر التحذير في النافبار بلون تنبيهي ناعم */
+        /* تمييز زر التحذير في النافبار بلون تنبيهي ناعم ومتوهج */
         nav a#nav-warning:hover, nav a#nav-warning.active {
-            background-color: rgba(239, 68, 68, 0.15);
+            background-color: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.2);
             color: #ef4444;
-            box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.2), 0 0 15px rgba(239, 68, 68, 0.1);
+            box-shadow: inset 0 0 12px rgba(239, 68, 68, 0.15), 0 0 20px rgba(239, 68, 68, 0.05);
         }
 
         /* القسم الرئيسي (الواجهة الترحيبية) */
@@ -116,300 +124,341 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 150px 20px 60px 20px;
+            padding: 160px 20px 80px 20px;
         }
 
         .hero-logo {
-            width: 160px;
-            height: 160px;
+            width: 170px;
+            height: 170px;
             object-fit: contain;
-            margin-bottom: 25px;
-            filter: drop-shadow(0 0 25px rgba(0, 220, 255, 0.35));
-            animation: float 4s ease-in-out infinite;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 30px rgba(0, 220, 255, 0.4));
+            animation: float 4.5s ease-in-out infinite;
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.02); }
         }
 
         .hero-title {
-            font-size: 45px;
+            font-size: 52px;
             color: #ffffff;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             font-weight: 700;
             letter-spacing: -0.5px;
         }
 
         .hero-title span {
             color: #00dcff;
-            text-shadow: 0 0 15px rgba(0, 220, 255, 0.2);
+            text-shadow: 0 0 20px rgba(0, 220, 255, 0.3);
         }
 
         .hero-desc {
-            font-size: 17px;
+            font-size: 18px;
             color: #94a3b8;
-            max-width: 580px;
-            margin-bottom: 40px;
-            line-height: 1.7;
+            max-width: 620px;
+            margin-bottom: 45px;
+            line-height: 1.8;
         }
 
         .hero-buttons {
             display: flex;
-            gap: 15px;
+            gap: 18px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .main-btn {
-            background: linear-gradient(135deg, #0076ff 0%, #00d4ff 100%);
+            background: linear-gradient(135deg, #0066ff 0%, #00d4ff 100%);
             color: white;
-            padding: 14px 45px;
+            padding: 15px 48px;
             font-size: 16px;
             font-weight: 700;
-            border: none;
-            border-radius: 6px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.4s ease;
-            box-shadow: 0 4px 20px rgba(0, 150, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 25px rgba(0, 118, 255, 0.25);
         }
 
         .main-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px #00dcff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 220, 255, 0.5);
+            border-color: rgba(0, 212, 255, 0.6);
         }
 
         .main-btn.warning-btn {
-            background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
-            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+            background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+            border-color: rgba(239, 68, 68, 0.2);
+            box-shadow: 0 4px 25px rgba(185, 28, 28, 0.25);
         }
 
         .main-btn.warning-btn:hover {
-            box-shadow: 0 6px 25px #ef4444;
+            box-shadow: 0 8px 30px rgba(239, 68, 68, 0.5);
+            border-color: rgba(239, 68, 68, 0.6);
         }
 
         /* قسم التحذير المخصص */
         .warning-section {
             padding: 60px 20px;
-            max-width: 900px;
+            max-width: 950px;
             margin: 40px auto 0 auto;
-            scroll-margin-top: 100px;
+            scroll-margin-top: 120px;
         }
 
         .warning-box {
-            background: rgba(26, 15, 15, 0.4);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            border-radius: 12px;
-            padding: 30px;
+            background: rgba(18, 10, 10, 0.5);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            border-radius: 16px;
+            padding: 35px;
             text-align: center;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(239, 68, 68, 0.05);
-            animation: pulse-border 3s infinite alternate;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(239, 68, 68, 0.03);
+            animation: pulse-border 3.5s infinite alternate;
         }
 
         @keyframes pulse-border {
-            0% { border-color: rgba(239, 68, 68, 0.2); }
-            100% { border-color: rgba(239, 68, 68, 0.5); }
+            0% { border-color: rgba(239, 68, 68, 0.15); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); }
+            100% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 15px 35px rgba(239, 68, 68, 0.05); }
         }
 
         .warning-title {
             color: #ef4444;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
         }
 
         .warning-text {
-            color: #f1f5f9;
-            font-size: 16px;
-            line-height: 1.8;
+            color: #f8fafc;
+            font-size: 16.5px;
+            line-height: 1.9;
             font-weight: 600;
         }
 
         /* قسم قائمة التحميل المتكاملة */
         .download-section {
-            padding: 80px 50px;
-            max-width: 1200px;
+            padding: 90px 50px;
+            max-width: 1250px;
             margin: 0 auto;
-            scroll-margin-top: 100px;
+            scroll-margin-top: 120px;
         }
 
         .section-title {
             text-align: center;
-            font-size: 30px;
-            margin-bottom: 70px;
+            font-size: 34px;
+            margin-bottom: 80px;
             color: #ffffff;
             position: relative;
             font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -15px;
+            bottom: -18px;
             left: 50%;
             transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #0076ff, #00d4ff);
-            border-radius: 2px;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #0066ff, #00d4ff);
+            border-radius: 4px;
         }
 
-        /* ترتيب مريح وجذاب للبطاقات */
+        /* ترتيب البطاقات الهندسية المطور */
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 35px;
         }
 
-        /* بطاقات بتأثير زجاجي معتم وبلور مريح للعين */
+        /* بطاقات بتأثير زجاجي معتم وانعكاس سيبراني متطور */
         .app-card {
-            background: rgba(20, 20, 25, 0.5);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-            padding: 35px 30px;
+            background: rgba(14, 14, 18, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            padding: 40px 32px;
             text-align: center;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* توهج سفلي مخفي يظهر فقط عند تمرير الماوس */
+        .app-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0066ff, #00dcff);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .app-card:hover::before {
+            transform: scaleX(1);
         }
 
         .app-card:hover {
-            background: rgba(25, 25, 35, 0.65);
-            border-color: rgba(0, 150, 255, 0.3);
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 150, 255, 0.05);
+            background: rgba(18, 18, 26, 0.7);
+            border-color: rgba(0, 150, 255, 0.25);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 150, 255, 0.04);
         }
 
         .app-card-top {
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
 
-        /* ستايل مخصص وموحد للصور والأيقونات المرفوعة لتظهر بوضوح ممتاز */
+        /* ستايل الأيقونات الدائرية المتوهجة */
         .app-icon-img {
-            width: 75px;
-            height: 75px;
+            width: 80px;
+            height: 80px;
             object-fit: contain;
             border-radius: 50%;
             margin: 0 auto 25px auto;
             display: block;
-            border: 2px solid rgba(0, 150, 255, 0.3);
-            background-color: rgba(0, 150, 255, 0.06);
-            padding: 5px;
-            transition: all 0.4s ease;
-            filter: drop-shadow(0 0 8px rgba(0, 150, 255, 0.3));
+            border: 2px solid rgba(0, 150, 255, 0.2);
+            background-color: rgba(0, 150, 255, 0.04);
+            padding: 6px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.25));
         }
 
         .app-card:hover .app-icon-img {
             border-color: #00dcff;
-            background-color: rgba(0, 150, 255, 0.12);
-            box-shadow: 0 0 15px rgba(0, 220, 255, 0.3);
-            transform: scale(1.05);
+            background-color: rgba(0, 150, 255, 0.1);
+            box-shadow: 0 0 25px rgba(0, 220, 255, 0.35);
+            transform: scale(1.08) rotate(3deg);
         }
 
         .app-name {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             color: #ffffff;
             letter-spacing: -0.3px;
+            transition: color 0.3s ease;
+        }
+        
+        .app-card:hover .app-name {
+            color: #00dcff;
         }
 
         .app-desc {
-            font-size: 14px;
+            font-size: 14.5px;
             color: #94a3b8;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* أزرار التحميل المريحة والسلسة */
+        /* أزرار التحميل المريحة والسلسة بالتحديث البصري الأخير */
         .download-btn {
             display: block;
-            background-color: rgba(255, 255, 255, 0.03);
-            color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 12px 20px;
-            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 14px 24px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
+            font-size: 14.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .app-card:hover .download-btn {
-            border-color: #0096ff;
-            background-color: rgba(0, 150, 255, 0.1);
+            border-color: rgba(0, 150, 255, 0.4);
+            background-color: rgba(0, 150, 255, 0.08);
             color: #00dcff;
         }
 
         .download-btn:hover {
-            background-color: #0096ff !important;
+            background-color: #0076ff !important;
             color: white !important;
-            box-shadow: 0 0 15px rgba(0, 150, 255, 0.4);
+            border-color: #0076ff !important;
+            box-shadow: 0 0 20px rgba(0, 118, 255, 0.45);
+            transform: scale(1.02);
         }
 
         /* التذيل وزر ديسكورد النظيف */
         footer {
-            background-color: #050506;
-            padding: 40px 20px;
+            background-color: #030304;
+            padding: 45px 20px;
             text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.02);
-            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.01);
+            margin-top: 100px;
         }
 
         .discord-footer-btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background-color: rgba(88, 101, 242, 0.1);
+            gap: 12px;
+            background-color: rgba(88, 101, 242, 0.08);
             color: #5865f2;
-            border: 1px solid rgba(88, 101, 242, 0.2);
-            padding: 12px 35px;
-            border-radius: 6px;
+            border: 1px solid rgba(88, 101, 242, 0.15);
+            padding: 14px 40px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 700;
             font-size: 15px;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
+            margin-bottom: 28px;
+            transition: all 0.4s ease;
         }
 
         .discord-footer-btn:hover {
             background-color: #5865f2;
             color: white;
-            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
-            transform: translateY(-2px);
+            border-color: #5865f2;
+            box-shadow: 0 0 25px rgba(88, 101, 242, 0.4);
+            transform: translateY(-3px);
         }
 
         .copyright {
             font-size: 13px;
             color: #475569;
+            letter-spacing: 0.5px;
         }
 
-        /* توافق الشاشات الصغيرة والهواتف */
+        /* توافق الشاشات الصغيرة والهواتف الذكية */
         @media (max-width: 768px) {
             header {
-                padding: 15px 20px;
+                padding: 15px 25px;
                 flex-direction: column;
-                gap: 15px;
+                gap: 18px;
             }
             nav {
                 width: 100%;
                 justify-content: center;
                 flex-wrap: wrap;
+                gap: 8px;
+            }
+            nav a {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .hero-title {
+                font-size: 38px;
             }
             .hero-section {
-                padding-top: 200px;
+                padding-top: 220px;
             }
             .download-section {
-                padding: 60px 20px;
+                padding: 70px 20px;
             }
         }
     </style>
@@ -462,7 +511,7 @@
                     <div class="app-name">Never AutoClicker</div>
                     <p class="app-desc">برنامج النقر التلقائي الاحترافي للكمبيوتر. يدعم تخصيص الأزرار والـ Hotkeys بشكل مستقل تماماً مع حماية كاملة وثبات فائق.</p>
                 </div>
-                <a href="https://www.mediafire.com/file/z66rv7ikxdk833t/Never_AutoClicker.exe/file" target="_blank" class="download-btn">تحميل التطبيق (Windows)</a>
+                <a href="https://www.mediafire.com/file/42hoby70ktpqsfu/NeverAutoClickers.rar/file" target="_blank" class="download-btn">تحميل التطبيق (RAR)</a>
             </div>
 
             <div class="app-card">
@@ -512,11 +561,11 @@
             const header = document.querySelector('header');
             
             if (window.scrollY > 50) {
-                header.style.backgroundColor = 'rgba(7, 7, 8, 0.85)';
-                header.style.padding = '10px 50px';
+                header.style.backgroundColor = 'rgba(5, 5, 7, 0.9)';
+                header.style.padding = '12px 60px';
             } else {
-                header.style.backgroundColor = 'rgba(10, 10, 12, 0.7)';
-                header.style.padding = '15px 50px';
+                header.style.backgroundColor = 'rgba(8, 8, 10, 0.75)';
+                header.style.padding = '18px 60px';
             }
 
             let current = '';
